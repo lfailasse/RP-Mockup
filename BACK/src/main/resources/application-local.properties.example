@@ -1,0 +1,12 @@
+﻿DB_URL=jdbc:postgresql://localhost:5432/ideias_db
+DB_USERNAME=postgres
+DB_PASSWORD=your_password_here
+
+MAIL_USERNAME=your_email@gmail.com
+MAIL_PASSWORD=your_app_password_here
+
+METABASE_SECRET=your_metabase_embed_secret_here
+API_SECURITY_KEY=your_api_key_here
+
+JWT_PRIVATE_KEY_PATH=C:/jwt/private.key
+JWT_PUBLIC_KEY_PATH=C:/jwt/public.key

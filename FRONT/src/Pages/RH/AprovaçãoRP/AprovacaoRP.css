@@ -1,0 +1,463 @@
+.div_main_columns {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── Column headers ────────────────────────────────────────────────────── */
+.div_columns {
+    box-sizing: border-box;
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 5px 12px 5px 36px;
+    margin: 19px auto 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+}
+
+.div_main_info_columns {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.div_column {
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* ── Accordion rows ─────────────────────────────────────────────────────── */
+.rp_acc_item { width: 90%; margin: 0 auto; }
+
+.rp_acc_header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid transparent;
+    transition: background-color 120ms;
+    gap: 8px;
+    min-height: 36px;
+    user-select: none;
+    font-size: 13px;
+}
+
+.rp_acc_header:hover { background-color: rgba(255,255,255,0.07); }
+.rp_acc_header.open  { background-color: rgba(255,255,255,0.05); }
+
+.rp_acc_arrow {
+    flex-shrink: 0;
+    width: 12px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+}
+
+.rp_acc_summary {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 8px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.rp_acc_field { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp_acc_id   { width: 110px; flex-shrink: 0; }
+.rp_acc_date { width: 92px;  flex-shrink: 0; }
+.rp_acc_fav  { flex: 1;      min-width: 0;   }
+.rp_acc_proj { width: 120px; flex-shrink: 0; }
+.rp_acc_cc   { width: 110px; flex-shrink: 0; }
+.rp_acc_val  { width: 90px;  flex-shrink: 0; text-align: right; justify-content: flex-end; }
+
+.rp_acc_actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding-left: 6px;
+}
+
+.rp_acc_action_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    transition: color 120ms;
+}
+
+.rp_acc_action_btn:hover { color: white; }
+
+.rp_acc_body { border-left: 4px solid rgba(255,255,255,0.1); }
+
+/* ── Approval actions ──────────────────────────────────────────────────── */
+.approval_actions {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    margin: 16px 0;
+    padding: 8px 16px;
+    background-color: rgba(255,255,255,0.05);
+    border-radius: 6px;
+}
+
+.confirm_icon {
+    cursor: pointer;
+    color: rgb(0, 255, 153);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.confirm_icon label { cursor: pointer; }
+.confirm_icon:hover { color: rgb(0, 180, 140); }
+
+.reject_icon {
+    cursor: pointer;
+    color: rgb(232, 88, 88);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.reject_icon label { cursor: pointer; }
+.reject_icon:hover { color: red; }
+
+/* ── Shared labels ─────────────────────────────────────────────────────── */
+.label_datacriacao { color: white; }
+
+.label_download_file { color: white; }
+.label_download_file:hover { cursor: pointer; color: rgb(33, 192, 192); }
+.label_download_file:active { color: rgb(28, 114, 114); }
+
+.div_pdfview_info {
+    position: relative;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background-color: rgba(1, 1, 56, 0.397);
+    box-shadow: 5px 5px 5px 5px rgba(2, 0, 36, 0.63);
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+}
+
+.main_div_rp {
+    margin-bottom: 76px;
+    position: relative;
+}
+
+.main_div_rp_loading {
+    margin-bottom: 76px;
+    position: relative;
+    filter: brightness(50%) blur(3px);
+    transition: all 300ms;
+}
+
+.div_addfiles {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.div_main_anexos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.input_files { display: none; }
+.label_choose_files { display: inline-flex; align-items: center; padding: 4px 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: rgba(255,255,255,0.8); font-size: 11px; cursor: pointer; transition: background 140ms; white-space: nowrap; }
+.label_choose_files:hover { background: rgba(255,255,255,0.14); }
+.button_sendfiles { padding: 4px 12px; background: rgba(0,138,131,0.25); border: 1px solid rgba(0,180,170,0.4); border-radius: 6px; color: rgba(0,220,210,0.9); font-size: 11px; cursor: pointer; transition: background 140ms; white-space: nowrap; }
+.button_sendfiles:hover { background: rgba(0,138,131,0.45); }
+
+.div_backarrow { display: flex; flex-direction: row; }
+.div_reject { padding: 20px; }
+.div_reject_desc { display: flex; flex-direction: column; }
+.div_reject_desc_label { margin-top: 20px; }
+.label_reject_desc { font-size: 12px; }
+
+.dialog_reason_desc {
+    width: 100%;
+    height: 57px;
+    border: 1px solid black;
+    border-radius: 5px;
+    resize: none;
+}
+
+.dialog_reason_submit_button {
+    height: 38px;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: end;
+}
+
+.div_pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.div_main_anexos_files {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    font-size: 9px;
+    gap: 8px;
+}
+
+.button_delete_anexo {
+    color: orange;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.button_delete_anexo :hover { color: rgb(255, 94, 0); }
+.button_delete_anexo :active { color: rgb(220, 59, 0); }
+
+.label_rejectedreason { color: orange; font-size: 13px; }
+.div_rejectedreason { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 9px; }
+.label_anexos { color: white; }
+
+.div_downloadpdf {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+}
+
+.dialog_modal {
+    top: 0;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0;
+    background-color: transparent;
+}
+
+.dialog_backarrow:hover { color: rgb(0, 104, 145); }
+
+.dialog_modal[open]::backdrop {
+    background-color: rgba(0, 0, 0, 0.500);
+}
+
+.dialog_modal_div {
+    border-radius: 10px;
+    box-shadow: 0px 7px 5px 1px rgba(0, 0, 0, 0.425);
+    width: 40%;
+    background-color: white;
+    border: 2px solid black;
+    margin-left: 30%;
+    margin-top: 76px;
+}
+
+.dialog_modal_div_button {
+    width: 30px;
+    height: 38px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.label_content_title { display: none; }
+
+@media (min-width: 870px) {
+    .rp_body_layout {
+        display: grid !important;
+        grid-template-columns: 65% 1fr;
+        align-items: start !important;
+        justify-content: unset !important;
+        height: auto !important;
+    }
+    .rp_body_layout > :first-child {
+        grid-column: 1;
+        grid-row: 1 / 99;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .rp_body_layout > *:not(:first-child) {
+        grid-column: 2;
+        padding-left: 14px;
+        padding-right: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .rp_body_layout > *:nth-child(2) { padding-top: 14px; }
+    .rp_body_layout > *:last-child { padding-bottom: 14px; }
+    .rp_body_layout .div_downloadpdf { position: static; display: flex; justify-content: center; }
+    .rp_body_layout .label_datacriacao {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 4px;
+        padding: 3px 8px;
+        text-align: center;
+        display: block;
+    }
+    .rp_body_layout .div_rejectedreason {
+        background: rgba(255, 120, 0, 0.1);
+        border: 1px solid rgba(255, 140, 0, 0.3);
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+    .rp_body_layout .label_rejectedreason { font-size: 12px; color: #ffb74d; }
+    .rp_body_layout .label_anexos {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+    .rp_body_layout .div_main_anexos { gap: 5px; margin-top: 4px; margin-bottom: 4px; }
+    .rp_body_layout .div_main_anexos_files {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 11px;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+    .rp_body_layout .label_download_file { font-size: 11px; color: rgba(100, 181, 246, 0.85); }
+    .rp_body_layout .button_delete_anexo { position: static; margin-left: auto; flex-shrink: 0; }
+    .rp_body_layout .div_addfiles { gap: 6px; margin-top: 4px; }
+    .rp_body_layout .button_sendfiles {
+        width: 100%;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(0, 138, 131, 0.3);
+        border: 1px solid rgba(0, 180, 170, 0.4);
+        color: rgba(0, 220, 210, 0.9);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms;
+    }
+    .rp_body_layout .button_sendfiles:hover { background: rgba(0, 138, 131, 0.5); }
+}
+
+@media (max-width: 870px) {
+    .div_columns { display: none; }
+
+    .rp_acc_item { width: 92%; margin: 0 auto 6px; }
+
+    .rp_acc_header {
+        background-color: rgba(106, 115, 197, 0.25);
+        border: 0.5px solid rgba(255,255,255,0.3);
+        border-left: 4px solid transparent;
+        border-radius: 8px;
+        padding: 10px 12px;
+        gap: 8px;
+        min-height: 48px;
+    }
+
+    .rp_acc_header.open {
+        border-radius: 8px 8px 0 0;
+        border-bottom-color: transparent;
+    }
+
+    .rp_acc_summary { flex-direction: column; gap: 2px; font-size: 12px; }
+    .rp_acc_nf, .rp_acc_date, .rp_acc_proj, .rp_acc_cc { display: none; }
+    .rp_acc_id, .rp_acc_fav, .rp_acc_val { width: auto !important; flex: none !important; }
+    .rp_acc_val { text-align: left; }
+    .rp_acc_actions { gap: 10px; }
+
+    .rp_acc_body {
+        border: 0.5px solid rgba(255,255,255,0.3);
+        border-top: none;
+        border-left: 4px solid rgba(255,255,255,0.1);
+        border-radius: 0 0 8px 8px;
+        background-color: rgba(0, 0, 0, 0.25);
+    }
+
+    .div_pdfview_info {
+        display: flex;
+        flex-direction: column;
+        margin-left: auto;
+        margin-right: auto;
+        align-items: center;
+        padding: 12px;
+        width: 88%;
+        box-sizing: border-box;
+        color: white;
+    }
+
+    .div_pdfview_info iframe { display: none; }
+
+    .div_downloadpdf { position: static; margin-top: 8px; }
+
+    .div_main_anexos { margin-bottom: 16px; }
+
+    .label_datacriacao { width: 100%; margin-bottom: 12px; }
+
+    .dialog_modal_div {
+        display: flex;
+        flex-direction: column;
+        margin-left: auto;
+        margin-right: auto;
+        width: 90%;
+        min-height: 150px;
+        height: auto;
+    }
+
+    .div_reject { width: 100%; }
+    .div_reject_form { width: 100%; }
+
+    .div_reject_desc {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .div_reject_desc_label { width: 100%; text-align: center; }
+
+    .dialog_reason_desc { width: 90%; height: 80px; padding: 0; }
+
+    .dialog_reason_submit_button {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .reason_submit_button {
+        margin-left: auto;
+        margin-right: auto;
+        width: 90%;
+    }
+}

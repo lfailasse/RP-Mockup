@@ -1,0 +1,125 @@
+.div_home {
+    align-content: center;
+}
+
+.home_welcome {
+    margin-top: 132px;
+    text-align: center;
+}
+
+.div_home_gifs {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* ── Patch notes overlay ─────────────────────────────────────── */
+.patch_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.patch_dialog {
+    position: static;
+    background: linear-gradient(160deg, #003a37 0%, #001c1a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 14px;
+    width: 500px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 28px 32px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+
+.patch_dialog_title {
+    font-size: 15px;
+    font-weight: 700;
+    color: rgba(0, 235, 225, 0.9);
+    margin: 0 0 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.patch_dialog_text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.patch_dialog_warning {
+    background: rgba(255, 140, 0, 0.1);
+    border: 1px solid rgba(255, 140, 0, 0.28);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: rgba(255, 200, 110, 0.9);
+    line-height: 1.5;
+}
+
+.patch_dialog_warning strong {
+    color: rgba(255, 180, 60, 1);
+}
+
+.patch_dialog_footer {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding-top: 10px;
+    margin: 0;
+}
+
+.patch_dialog_close_row {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.app_close_dialog {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 20px;
+    background: rgba(0, 180, 170, 0.18);
+    border: 1px solid rgba(0, 180, 170, 0.38);
+    border-radius: 8px;
+    color: rgba(0, 235, 225, 0.9);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms, border-color 140ms, color 140ms;
+}
+
+.app_close_dialog:hover {
+    background: rgba(0, 180, 170, 0.32);
+    border-color: rgba(0, 180, 170, 0.6);
+    color: white;
+}
+
+.app_close_dialog:active {
+    background: rgba(0, 180, 170, 0.45);
+}
+
+@media (max-width: 870px) {
+    .home_welcome {
+        margin-top: 64px;
+    }
+
+    .patch_dialog {
+        padding: 20px 18px 16px;
+    }
+}

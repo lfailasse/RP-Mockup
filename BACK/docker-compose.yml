@@ -1,0 +1,36 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:15
+    container_name: rp-db
+    environment:
+      POSTGRES_DB: rp_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: rp-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rp_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      MAIL_USERNAME: your_email@gmail.com
+      MAIL_PASSWORD: your_app_password
+      METABASE_SECRET: your_metabase_secret
+      API_SECURITY_KEY: your_api_key
+      JWT_PRIVATE_KEY_PATH: /opt/jwt/private.key
+      JWT_PUBLIC_KEY_PATH: /opt/jwt/public.key
+    volumes:
+      - ./jwt:/opt/jwt
+
+volumes:
+  postgres_data:

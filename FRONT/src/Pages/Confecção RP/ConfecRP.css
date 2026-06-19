@@ -1,0 +1,451 @@
+/* ── Globals ──────────────────────────────────────────────────────── */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { appearance: textfield; }
+
+/* ── Page wrapper ─────────────────────────────────────────────────── */
+.main_div_confecrp {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+/* ── Toggle button row ────────────────────────────────────────────── */
+.div_favorecido_registrarrp {
+    width: 72%;
+    margin: 16px auto 10px;
+    text-align: right;
+}
+
+.div_favorecido_registrarrp_button {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms, color 140ms;
+}
+.div_favorecido_registrarrp_button:hover { background: rgba(255, 255, 255, 0.12); color: white; }
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+.rp_card {
+    width: 72%;
+    margin: 0 auto;
+    background: linear-gradient(160deg, #002724 0%, #001a18 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Section ──────────────────────────────────────────────────────── */
+.rp_section { padding: 22px 28px; }
+
+.rp_section_title {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(0, 220, 210, 0.72);
+    margin-bottom: 14px;
+}
+
+.rp_section_header_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.rp_section_header_row .rp_section_title { margin-bottom: 0; }
+
+.rp_divider {
+    width: 92%;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ── Field layout ─────────────────────────────────────────────────── */
+.rp_field_row {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.rp_field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 150px;
+}
+
+.rp_field_wide  { flex: 2; }
+.rp_field_narrow { flex: 0 0 120px; }
+
+/* ── Labels ───────────────────────────────────────────────────────── */
+.rp_label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.48);
+    margin-bottom: 5px;
+}
+
+/* ── Inputs ───────────────────────────────────────────────────────── */
+.rp_input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: white;
+    padding: 8px 11px;
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 140ms;
+}
+.rp_input:focus { border-color: rgba(0, 210, 200, 0.55); }
+.rp_input[type='date'] { color-scheme: dark; }
+
+.rp_input_readonly {
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.45);
+    cursor: default;
+}
+
+/* Nota fiscal row */
+.rp_nf_row { display: flex; gap: 6px; }
+.rp_input_nf  { flex: 1; }
+.rp_input_parcela { flex: 0 0 56px; }
+
+/* ── React Select overrides (classNamePrefix='rp') ────────────────── */
+.rp__container { width: 100%; }
+
+.rp__control {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    min-height: 36px !important;
+    transition: border-color 140ms !important;
+}
+.rp__control--is-focused { border-color: rgba(0, 210, 200, 0.55) !important; }
+
+.rp__value-container { padding: 2px 11px !important; }
+.rp__single-value    { color: white !important; font-size: 13px !important; }
+.rp__placeholder     { color: rgba(255, 255, 255, 0.32) !important; font-size: 13px !important; }
+.rp__input-container { color: white !important; }
+
+.rp__menu {
+    background: #001e1c !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 8px !important;
+    z-index: 20 !important;
+}
+.rp__option { background: transparent !important; color: rgba(255, 255, 255, 0.8) !important; font-size: 13px !important; }
+.rp__option--is-focused  { background: rgba(0, 210, 200, 0.12) !important; }
+.rp__option--is-selected { background: rgba(0, 210, 200, 0.22) !important; color: white !important; }
+.rp__menu-notice         { color: rgba(255, 255, 255, 0.45) !important; font-size: 12px !important; }
+
+.rp__indicator-separator { background: rgba(255, 255, 255, 0.12) !important; }
+.rp__dropdown-indicator  { color: rgba(255, 255, 255, 0.38) !important; }
+.rp__dropdown-indicator:hover { color: rgba(255, 255, 255, 0.7) !important; }
+.rp__clear-indicator          { color: rgba(255, 255, 255, 0.38) !important; }
+.rp__clear-indicator:hover    { color: rgba(255, 110, 90, 0.85) !important; }
+.rp__loading-indicator        { color: rgba(0, 210, 200, 0.7) !important; }
+
+/* ── Budget info ──────────────────────────────────────────────────── */
+.rp_budget_row { margin-top: 14px; align-items: flex-end; }
+
+.rp_budget_info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    padding-bottom: 6px;
+}
+
+/* ── Textarea ─────────────────────────────────────────────────────── */
+.rp_textarea {
+    width: 100%;
+    min-height: 70px;
+    max-height: 200px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: white;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: border-color 140ms;
+}
+.rp_textarea:focus { border-color: rgba(0, 210, 200, 0.55); }
+.rp_textarea::placeholder { color: rgba(255, 255, 255, 0.28); }
+
+/* ── Items ────────────────────────────────────────────────────────── */
+.rp_item_btns { display: flex; gap: 8px; }
+
+.rp_btn_add_item {
+    background: rgba(0, 180, 170, 0.14);
+    border: 1px solid rgba(0, 180, 170, 0.35);
+    border-radius: 8px;
+    color: rgba(0, 225, 215, 0.9);
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms, border-color 140ms;
+}
+.rp_btn_add_item:hover { background: rgba(0, 180, 170, 0.28); border-color: rgba(0, 180, 170, 0.6); }
+
+.rp_btn_del_item {
+    background: rgba(220, 50, 30, 0.1);
+    border: 1px solid rgba(220, 50, 30, 0.28);
+    border-radius: 8px;
+    color: rgba(255, 110, 90, 0.9);
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms, border-color 140ms;
+}
+.rp_btn_del_item:hover { background: rgba(220, 50, 30, 0.22); border-color: rgba(220, 50, 30, 0.52); }
+
+.rp_item_row { display: flex; gap: 12px; margin-bottom: 8px; align-items: flex-end; }
+
+.rp_total_row {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: rgba(0, 200, 190, 0.08);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(0, 225, 215, 0.9);
+    display: inline-block;
+}
+
+.rp_provisao_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.rp_provisao_value { margin-top: 10px; font-size: 13px; }
+.rp_provisao_input_row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.rp_input_small { width: 100px; }
+
+/* ── Payment ──────────────────────────────────────────────────────── */
+.rp_payment_select {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: white;
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+.rp_payment_select option { background: #001a18; }
+
+.rp_cc_fields { display: flex; flex-direction: column; gap: 10px; }
+
+.rp_cc_row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+
+.rp_cc_label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.48);
+    width: 62px;
+    flex-shrink: 0;
+    padding-bottom: 10px;
+}
+
+.rp_field_inline { display: flex; flex-direction: column; }
+.rp_label_sm { font-size: 10px; color: rgba(255, 255, 255, 0.4); margin-bottom: 4px; letter-spacing: 0.3px; }
+.rp_input_n    { width: 80px; }
+.rp_input_nome { width: 180px; }
+
+.rp_pix_row { display: flex; flex-direction: column; gap: 5px; max-width: 420px; }
+.rp_input_pix { width: 100%; }
+
+/* ── File input ───────────────────────────────────────────────────── */
+.rp_file_input { color: rgba(255, 255, 255, 0.7); font-size: 13px; }
+.rp_file_input::file-selector-button {
+    background: rgba(0, 180, 170, 0.14);
+    border: 1px solid rgba(0, 180, 170, 0.35);
+    border-radius: 8px;
+    color: rgba(0, 225, 215, 0.9);
+    padding: 6px 14px;
+    margin-right: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms;
+}
+.rp_file_input::file-selector-button:hover { background: rgba(0, 180, 170, 0.28); }
+
+/* ── Submit ───────────────────────────────────────────────────────── */
+.rp_submit_row {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 57px;
+}
+
+.rp_submit_btn {
+    background: rgba(0, 180, 170, 0.18);
+    border: 1px solid rgba(0, 180, 170, 0.42);
+    border-radius: 24px;
+    color: rgba(0, 235, 225, 0.9);
+    padding: 10px 52px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 140ms, border-color 140ms, color 140ms;
+}
+.rp_submit_btn:hover  { background: rgba(0, 180, 170, 0.32); border-color: rgba(0, 180, 170, 0.65); color: white; }
+.rp_submit_btn:active { background: rgba(0, 180, 170, 0.48); }
+
+/* ── Redirect arrow ───────────────────────────────────────────────── */
+.redirect_confecrp {
+    color: white;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.redirect_confecrp:hover  { color: rgb(149, 222, 224); }
+.redirect_confecrp:active { color: rgb(124, 159, 187); }
+
+/* ── Favorecido registration form ────────────────────────────────── */
+.favorecido-container { margin: 20px; }
+
+.favorecido-form-container {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 72%;
+    background: linear-gradient(160deg, #002724 0%, #001a18 100%);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    margin: 0 auto;
+}
+
+.input-group { margin-bottom: 20px; }
+
+.input-label { color: rgba(255, 255, 255, 0.65); font-size: 13px; margin-bottom: 6px; display: block; }
+
+.favorecido-input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    outline: none;
+}
+.favorecido-input:focus { border-color: rgba(0, 210, 200, 0.55); }
+
+.favorecido-submit-btn {
+    background: rgba(0, 180, 170, 0.18);
+    border: 1px solid rgba(0, 180, 170, 0.42);
+    border-radius: 24px;
+    color: rgba(0, 235, 225, 0.9);
+    padding: 9px 32px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 140ms, border-color 140ms, color 140ms;
+}
+.favorecido-submit-btn:hover  { background: rgba(0, 180, 170, 0.32); border-color: rgba(0, 180, 170, 0.65); color: white; }
+.favorecido-submit-btn:active { background: rgba(0, 180, 170, 0.48); }
+
+.radio-label { margin-right: 14px; color: rgba(255, 255, 255, 0.75); font-size: 13px; }
+
+.favorecidos-list-container {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+}
+
+.favorecidos-list-label { color: rgba(0, 225, 215, 0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+
+.favorecido-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.favorecido-name { color: rgba(255, 255, 255, 0.82); font-size: 13px; }
+
+.favorecido-delete-btn { cursor: pointer; color: rgba(255, 90, 90, 0.75); font-size: 17px; transition: color 140ms; }
+.favorecido-delete-btn:hover  { color: rgba(220, 50, 30, 0.9); }
+.favorecido-delete-btn:active { color: rgb(150, 20, 10); }
+
+.favorecidos-list-divider { margin: 8px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+.submit-container { margin-top: 4px; }
+
+.docfavorecido-input { margin-top: 8px; display: block; }
+
+/* ── Mobile ───────────────────────────────────────────────────────── */
+@media screen and (max-width: 870px) {
+    .div_favorecido_registrarrp {
+        width: calc(100% - 16px);
+        margin: 0 auto;
+        text-align: center;
+        padding: 6px 0;
+        box-sizing: border-box;
+    }
+
+    .redirect_confecrp { display: none; }
+
+    .rp_card,
+    .favorecido-form-container { width: calc(100% - 16px); }
+
+    .rp_field_row { flex-direction: column; gap: 10px; }
+    .rp_field, .rp_field_wide, .rp_field_narrow { flex: none; width: 100%; }
+
+    .rp_cc_row { flex-direction: column; gap: 8px; }
+    .rp_input_n, .rp_input_nome { width: 100%; }
+
+    .rp_pix_row { max-width: 100%; }
+
+    .rp_item_row { flex-wrap: wrap; }
+    .rp_field_narrow { flex: none; width: 100%; }
+
+    .rp_section { padding: 16px 14px; }
+
+    .rp_submit_btn { width: 100%; padding: 12px 20px; border-radius: 12px; }
+    .rp_submit_row { padding: 0 8px; }
+}
+
+@media (min-width: 900px) and (max-width: 1400px) {
+    .rp_card,
+    .div_favorecido_registrarrp,
+    .favorecido-form-container { width: 86%; }
+}
+
+/* ── Rateio checkboxes ────────────────────────────────────────────── */
+.rp_rateio_section { margin-top: 10px; width: 100%; }
+.rp_rateio_checkboxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 16px; margin-top: 6px; }
+.rp_rateio_checkbox_label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.85); cursor: pointer; user-select: none; }
+.rp_rateio_checkbox_label input[type='checkbox'] { width: 15px; height: 15px; cursor: pointer; accent-color: rgba(100,181,246,0.9); flex-shrink: 0; }

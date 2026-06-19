@@ -1,0 +1,50 @@
+version: '3.9'
+services:
+
+  db:
+    image: postgres:15
+    container_name: rp-db
+    environment:
+      POSTGRES_DB: rp_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./IDEIAS-BACK
+    container_name: rp-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rp_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      METABASE_SECRET: ${METABASE_SECRET:-}
+      API_SECURITY_KEY: ${API_SECURITY_KEY}
+      JWT_PRIVATE_KEY_PATH: /opt/jwt/private.key
+      JWT_PUBLIC_KEY_PATH: /opt/jwt/public.key
+      APP_URL: http://localhost
+    volumes:
+      - ./jwt:/opt/jwt
+
+  front:
+    build: ./IDEIAS-FRONT
+    container_name: rp-front
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

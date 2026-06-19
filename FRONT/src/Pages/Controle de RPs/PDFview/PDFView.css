@@ -1,0 +1,36 @@
+.number_input_pag {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.number_input_pag::-webkit-outer-spin-button,
+.number_input_pag::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stamp {
+    position: absolute;
+    width: 370px;
+    height: 240px;
+    pointer-events: none;
+}
+
+.stampassinatura {
+    position: absolute;
+    width: 170px;
+    height: 90px;
+    pointer-events: none;
+}
+
+@media (max-width: 870px) {
+    .stamp {
+        width: 220px;
+        height: 143px;
+    }
+
+    .stampassinatura {
+        width: 110px;
+        height: 58px;
+    }
+}

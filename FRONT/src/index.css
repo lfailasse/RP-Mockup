@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #008a83;
+  background-image: url('../public/assets/IGEDES-BACKGROUND-VERDE.png');
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+@keyframes rp-spin {
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes rp-loading-fade {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 1; }
+}

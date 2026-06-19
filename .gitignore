@@ -1,0 +1,19 @@
+# Secrets
+**/application-local.properties
+**/.env
+*.key
+
+# Build artifacts
+**/target/
+**/build/
+**/node_modules/
+
+# IDE / tools
+.vscode/
+.idea/
+.claude/
+*.class
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
